@@ -17,21 +17,7 @@ To build this application for production:
 npm run build
 ```
 
-## Styling
-
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
-
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
-
 ## Linting & Formatting
-
 
 This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
 
@@ -40,7 +26,6 @@ npm run lint
 npm run format
 npm run check
 ```
-
 
 ## Deploy with Nitro
 
@@ -54,7 +39,6 @@ node .output/server/index.mjs
 The build output is a self-contained Node server. To deploy, push the `.output/` directory to your host (Render, Fly.io, your own VPS, etc.) and run the server command above.
 
 For host-specific presets (Vercel, Netlify, Cloudflare, AWS Lambda, etc.) and tuning, see https://v3.nitro.build/deploy.
-
 
 ## Strapi CMS Integration
 
@@ -154,10 +138,10 @@ For production, update this to your deployed Strapi URL.
 
 ### Demo Pages
 
-| URL | Description |
-|-----|-------------|
-| `/demo/strapi` | Articles list with search and pagination |
-| `/demo/strapi/:articleId` | Article detail with block rendering |
+| URL                       | Description                              |
+| ------------------------- | ---------------------------------------- |
+| `/demo/strapi`            | Articles list with search and pagination |
+| `/demo/strapi/:articleId` | Article detail with block rendering      |
 
 ### Search and Pagination
 
@@ -167,33 +151,35 @@ For production, update this to your deployed Strapi URL.
 
 ### Block Types Supported
 
-| Block | Component | Description |
-|-------|-----------|-------------|
-| `shared.rich-text` | RichText | Markdown content |
-| `shared.quote` | Quote | Blockquote with author |
-| `shared.media` | Media | Single image/video |
-| `shared.slider` | Slider | Image gallery grid |
+| Block              | Component | Description            |
+| ------------------ | --------- | ---------------------- |
+| `shared.rich-text` | RichText  | Markdown content       |
+| `shared.quote`     | Quote     | Blockquote with author |
+| `shared.media`     | Media     | Single image/video     |
+| `shared.slider`    | Slider    | Image gallery grid     |
 
 ### Dependencies
 
-| Package | Purpose |
-|---------|---------|
-| `@strapi/client` | Official Strapi SDK |
-| `react-markdown` | Markdown rendering |
-| `remark-gfm` | GitHub Flavored Markdown |
-| `use-debounce` | Debounced search input |
-| `zod` | Runtime schema validation and parsing |
+| Package          | Purpose                               |
+| ---------------- | ------------------------------------- |
+| `@strapi/client` | Official Strapi SDK                   |
+| `react-markdown` | Markdown rendering                    |
+| `remark-gfm`     | GitHub Flavored Markdown              |
+| `use-debounce`   | Debounced search input                |
+| `zod`            | Runtime schema validation and parsing |
 
 ### Running Both Servers
 
 Open two terminal windows from the parent directory:
 
 **Terminal 1 - Strapi:**
+
 ```bash
 cd server && npm run develop
 ```
 
 **Terminal 2 - TanStack Start:**
+
 ```bash
 cd client && npm run dev   # or your project name
 ```
@@ -204,12 +190,14 @@ cd client && npm run dev   # or your project name
 Edit `src/data/loaders/articles.ts` and modify `PAGE_SIZE`.
 
 **Add new block types:**
+
 1. Create component in `src/components/blocks/`
 2. Export from `src/components/blocks/index.ts`
 3. Add case to `block-renderer.tsx` switch statement
 4. Update populate in articles loader
 
 **Add new content types:**
+
 1. Add types to `src/types/strapi.ts`
 2. Create loader in `src/data/loaders/`
 3. Create route in `src/routes/demo/`
@@ -221,8 +209,6 @@ Edit `src/data/loaders/articles.ts` and modify `PAGE_SIZE`.
 - [Strapi Cloud Template Blog](https://github.com/strapi/strapi-cloud-template-blog)
 - [TanStack Start Documentation](https://tanstack.com/start/latest)
 - [TanStack Router Search Params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params)
-
-
 
 ## Routing
 
@@ -241,7 +227,7 @@ Now that you have two routes you can use a `Link` component to navigate between 
 To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
 
 ```tsx
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router'
 ```
 
 Then anywhere in your JSX you can use it like so:
@@ -309,11 +295,11 @@ const getServerTime = createServerFn({
 // Use in a component
 function MyComponent() {
   const [time, setTime] = useState('')
-  
+
   useEffect(() => {
     getServerTime().then(setTime)
   }, [])
-  
+
   return <div>Server time: {time}</div>
 }
 ```
@@ -365,8 +351,6 @@ function PeopleComponent() {
 ```
 
 Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-
 
 # Learn More
 

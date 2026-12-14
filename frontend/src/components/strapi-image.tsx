@@ -12,7 +12,7 @@ interface StrapiImageProps {
 export function StrapiImage({
   src,
   alt,
-  className = '',
+  className,
   width,
   height,
 }: StrapiImageProps) {
@@ -24,10 +24,7 @@ export function StrapiImage({
 
   if (hasError) {
     return (
-      <div
-        className={`flex items-center justify-center bg-[var(--chip-bg)] text-sm text-[var(--sea-ink-soft)] ${className}`}
-        style={{ width, height }}
-      >
+      <div className={className} style={{ width, height }}>
         <span>Image not available</span>
       </div>
     )
@@ -40,7 +37,7 @@ export function StrapiImage({
       width={width}
       height={height}
       loading="lazy"
-      className={`object-cover ${className}`}
+      className={className}
       onError={() => setHasError(true)}
     />
   )

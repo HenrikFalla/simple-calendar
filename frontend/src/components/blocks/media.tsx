@@ -11,17 +11,9 @@ export function Media({ file }: Readonly<IMedia>) {
   if (!file) return null
 
   return (
-    <figure className="my-8">
-      <StrapiImage
-        src={file.url}
-        alt={file.alternativeText || ''}
-        className="rounded-lg w-full"
-      />
-      {file.alternativeText && (
-        <figcaption className="demo-muted mt-2 text-center text-sm">
-          {file.alternativeText}
-        </figcaption>
-      )}
+    <figure>
+      <StrapiImage src={file.url} alt={file.alternativeText || ''} />
+      {file.alternativeText && <figcaption>{file.alternativeText}</figcaption>}
     </figure>
   )
 }

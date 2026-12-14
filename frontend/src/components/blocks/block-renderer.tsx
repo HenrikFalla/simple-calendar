@@ -44,7 +44,7 @@ export function BlockRenderer({ blocks }: Readonly<BlockRendererProps>) {
   }
 
   return (
-    <div className="space-y-6">
+    <div>
       {blocks.map((block, index) => (
         <div key={`${block.__component}-${block.id}-${index}`}>
           {renderBlock(block)}

@@ -59,36 +59,26 @@ export function Pagination({ pageCount, className = '' }: PaginationProps) {
   if (pageCount <= 1) return null
 
   return (
-    <nav className={`flex items-center justify-center gap-1 ${className}`}>
+    <nav className={className}>
       {/* Previous Button */}
       <button
         onClick={() => currentPage > 1 && handlePageChange(currentPage - 1)}
         disabled={currentPage <= 1}
-        className={`demo-button demo-button-secondary ${
-          currentPage <= 1 ? 'cursor-not-allowed opacity-50' : ''
-        }`}
       >
-        <ChevronLeft className="w-4 h-4" />
-        <span className="hidden sm:inline">Previous</span>
+        <ChevronLeft />
+        <span>Previous</span>
       </button>
 
       {/* Page Numbers */}
-      <div className="flex items-center gap-1">
+      <div>
         {pageNumbers.map((page, index) =>
           page === 'ellipsis' ? (
-            <span
-              key={`ellipsis-${index}`}
-              className="demo-muted hidden px-2 py-2 md:block"
-            >
-              ...
-            </span>
+            <span key={`ellipsis-${index}`}>...</span>
           ) : (
             <button
               key={page}
               onClick={() => handlePageChange(page)}
-              className={`demo-button min-w-[40px] ${
-                currentPage === page ? '' : 'demo-button-secondary'
-              }`}
+              aria-current={currentPage === page ? 'page' : undefined}
             >
               {page}
             </button>
@@ -102,12 +92,9 @@ export function Pagination({ pageCount, className = '' }: PaginationProps) {
           currentPage < pageCount && handlePageChange(currentPage + 1)
         }
         disabled={currentPage >= pageCount}
-        className={`demo-button demo-button-secondary ${
-          currentPage >= pageCount ? 'cursor-not-allowed opacity-50' : ''
-        }`}
       >
-        <span className="hidden sm:inline">Next</span>
-        <ChevronRight className="w-4 h-4" />
+        <span>Next</span>
+        <ChevronRight />
       </button>
     </nav>
   )

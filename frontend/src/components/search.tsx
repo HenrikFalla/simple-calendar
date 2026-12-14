@@ -5,7 +5,7 @@ interface SearchProps {
   readonly className?: string
 }
 
-export function Search({ className = '' }: SearchProps) {
+export function Search({ className }: SearchProps) {
   const search = useSearch({ strict: false })
   const router = useRouter()
 
@@ -29,7 +29,7 @@ export function Search({ className = '' }: SearchProps) {
         handleSearch(e.target.value)
       }
       defaultValue={(search as any)?.query || ''}
-      className={`demo-input ${className}`}
+      className={className}
     />
   )
 }

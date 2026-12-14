@@ -1,14 +1,28 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { calendarEventsQueryOptions } from '@/data/loaders/calendar-events'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  loader: ({ context: { queryClient } }) =>
+    queryClient.ensureQueryData(calendarEventsQueryOptions()),
+  component: Home,
+})
 
 function Home() {
+  const { data: events } = useSuspenseQuery(calendarEventsQueryOptions())
+  console.log(events)
+
   return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
-      </p>
+    <div>
+      <h1>Upcoming Events</h1>
+      <ul>
+        {events.map((event) => (
+          <li key={event.id}>
+            <strong>{event.summary}</strong> —{' '}
+            {event.start.dateTime ?? event.start.date}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
