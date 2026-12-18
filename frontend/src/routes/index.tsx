@@ -14,7 +14,7 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   const { data: events } = useSuspenseQuery(calendarEventsQueryOptions())
-  console.log(events)
+  // console.log(events)
 
   return (
     <div className={styles.home}>

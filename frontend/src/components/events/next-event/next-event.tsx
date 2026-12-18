@@ -9,6 +9,8 @@ export default function NextEvent({
   event: CalendarEvent
   featured: boolean
 }) {
+  const showDescription =
+    event.description && event.description.length > 0 && featured
   return (
     <div className={`${styles.nextEvent} ${featured && styles.featuredEvent}`}>
       <div className={styles.eventHeader}>
@@ -26,11 +28,13 @@ export default function NextEvent({
           </span>
         )}
       </div>
-      {event.description && (
+      {showDescription && (
         <p className={styles.description}>{event.description}</p>
       )}
       {event.location && (
-        <span className={styles.location}>{event.location}</span>
+        <span className={styles.location}>
+          <strong>Sted:</strong> {event.location}
+        </span>
       )}
     </div>
   )

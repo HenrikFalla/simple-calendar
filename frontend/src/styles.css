@@ -2,8 +2,9 @@
   --font-heading: 'Cormorant Garamond', serif;
   --font-body: 'Raleway', sans-serif;
 
-  --color-bg: #f9fbff;
-  --color-text: #1a1a1a;
+  /* --color-bg: #f9fbff; */
+  --color-bg: #f2f1ec;
+  --color-text: #2c2418;
 }
 
 * {

@@ -3,6 +3,12 @@
   height: 100vh;
   flex-direction: column;
   overflow: hidden;
+  width: 100%;
+  /* Simulates the white bevel cut of the matboard */
+  border: 4rem solid #ffffff;
+  /* Casts the mat's shadow onto the artwork */
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+  padding: 1rem;
 }
 
 .header {
@@ -15,11 +21,6 @@
   font-weight: 600;
 }
 
-.dateAndTime {
-  display: flex;
-  flex-direction: row;
-  gap: 0.5rem;
-}
 .mainArea {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -36,16 +37,17 @@
 .eventsContainer {
   height: 100%;
   position: relative;
-  overflow: hidden;
+  overflow-y: scroll;
+  padding-bottom: 8rem;
 }
 
 .eventsContainer::after {
   content: '';
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 12rem;
+  height: 8rem;
   background: linear-gradient(to bottom, transparent, var(--color-bg));
   pointer-events: none;
 }
